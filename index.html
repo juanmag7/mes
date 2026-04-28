@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issa y Upi ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Corazón */
+.heart {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    background: #ff4da6;
+    transform: rotate(-45deg);
+    cursor: pointer;
+    animation: latido 1s infinite;
+    box-shadow: 0 0 40px #ff4da6;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: #ff4da6;
+    border-radius: 50%;
+}
+
+.heart::before { top: -100px; }
+.heart::after { left: 100px; }
+
+@keyframes latido {
+    0% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.15); }
+    100% { transform: rotate(-45deg) scale(1); }
+}
+
+/* Explosión */
+.explode {
+    animation: explosion 0.8s forwards;
+}
+
+@keyframes explosion {
+    to {
+        transform: rotate(-45deg) scale(4);
+        opacity: 0;
+    }
+}
+
+/* Contenido */
+.contenido {
+    position: absolute;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 1s ease;
+    max-width: 90%;
+}
+
+.mostrar {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.titulo {
+    font-size: 2em;
+    color: #ff4da6;
+    text-shadow: 0 0 10px #ff4da6;
+}
+
+p {
+    font-size: 1em;
+    line-height: 1.6;
+}
+
+/* Galería */
+.galeria {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.foto {
+    width: 140px;
+    border-radius: 15px;
+    border: 3px solid #ff4da6;
+    box-shadow: 0 0 15px #ff4da6;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: 1s;
+}
+
+.mostrarFoto {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Frase final */
+.final {
+    margin-top: 20px;
+    font-size: 1.3em;
+    color: #ff4da6;
+    text-shadow: 0 0 10px #ff4da6;
+    opacity: 0;
+    transition: 2s;
+}
+
+.mostrarFinal {
+    opacity: 1;
+}
+
+/* Animaciones */
+.corazon {
+    position: absolute;
+    font-size: 20px;
+    animation: flotar 5s linear infinite;
+}
+
+.tortuga {
+    position: absolute;
+    font-size: 30px;
+    animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+    <source src="musicaIssa.mp3" type="audio/mpeg">
+</audio>
+
+<div class="heart" onclick="romperCorazon()"></div>
+
+<div id="contenido" class="contenido">
+    <div class="titulo">MI AMOR 💕</div>
+
+    <p>
+        Mi amor, mi niña hermosa, mi preciosa, mi princesita, mi todo 🩷🐢<br><br>
+
+        A veces me quedo pensando en cómo, en tan poco tiempo, te volviste alguien tan importante para mí.  <br>
+
+        Te amo Melissa ❤️ <br>
+        No me da miedo decirlo ni sentirlo.  
+        Porque lo que despertaste en mí es algo que pensé que nunca volvería a sentir.  
+        Le estás dando vida a mi propia vida… <br>
+        me motivas, me inspiras y me haces mejor cada día.<br><br>
+
+        Eres hermosa por fuera, Issa… pero lo que más me enamora es lo que llevas dentro:  
+        lo cariñosa, lo dulce, lo amorosa que eres conmigo 🥹❤️  <br>
+        Contigo encontré paz, tranquilidad y una seguridad que no cambiaría por nada.<br><br>
+
+        Y es que contigo no quiero algo pasajero…  
+        contigo quiero una vida entera, construir sueños, reír, crecer…  
+        y quién sabe, tal vez algún día formar nuestra pequeña familia 👶🐢<br><br>
+
+        Porque si tú pudieras verte desde mis ojos…  
+        entenderías que no te quiero por un tiempo,  
+        te quiero para toda la vida, hasta donde Dios nos permita estar juntos 🩷
+    </p>
+
+    <div class="galeria">
+        <img class="foto" src="FotoIssa.png">
+        <img class="foto" src="Foto2Issa.jpeg">
+    </div>
+
+    <div id="final" class="final">
+        Issa y Upi con Juan y Nube por siempre 🐢❤️✨
+    </div>
+</div>
+
+<script>
+function romperCorazon() {
+    const heart = document.querySelector('.heart');
+    const musica = document.getElementById("musica");
+
+    heart.classList.add('explode');
+
+    setTimeout(() => {
+        heart.style.display = 'none';
+        document.getElementById('contenido').classList.add('mostrar');
+        musica.play();
+
+        crearCorazones();
+        crearTortugas();
+
+        setTimeout(() => {
+            document.querySelectorAll('.foto').forEach(f => {
+                f.classList.add('mostrarFoto');
+            });
+        }, 1500);
+
+        setTimeout(() => {
+            document.getElementById('final').classList.add('mostrarFinal');
+        }, 3000);
+
+    }, 800);
+}
+
+function crearCorazones() {
+    setInterval(() => {
+        const c = document.createElement("div");
+        c.className = "corazon";
+        c.innerHTML = "❤️";
+        c.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+    }, 300);
+}
+
+function crearTortugas() {
+    setInterval(() => {
+        const t = document.createElement("div");
+        t.className = "tortuga";
+        t.innerHTML = "🐢";
+        t.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 6000);
+    }, 1200);
+}
+</script>
+
+</body>
+</html>
