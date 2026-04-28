@@ -8,14 +8,19 @@
 <style>
 body {
     margin: 0;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     font-family: 'Segoe UI', sans-serif;
     background: black;
     color: white;
+}
+
+/* Contenedor general */
+.contenedor {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    flex-direction: column;
 }
 
 /* Corazón */
@@ -27,6 +32,7 @@ body {
     transform: rotate(-45deg);
     cursor: pointer;
     animation: latido 1s infinite;
+    margin-top: 150px;
     box-shadow: 0 0 40px #ff4da6;
 }
 
@@ -63,12 +69,12 @@ body {
 
 /* Contenido */
 .contenido {
-    position: absolute;
     text-align: center;
     opacity: 0;
     transform: scale(0.5);
     transition: all 1s ease;
     max-width: 90%;
+    margin: 50px auto;
 }
 
 .mostrar {
@@ -85,6 +91,8 @@ body {
 p {
     font-size: 1em;
     line-height: 1.6;
+    max-width: 500px;
+    margin: auto;
 }
 
 /* Galería */
@@ -127,13 +135,13 @@ p {
 
 /* Animaciones */
 .corazon {
-    position: absolute;
+    position: fixed;
     font-size: 20px;
     animation: flotar 5s linear infinite;
 }
 
 .tortuga {
-    position: absolute;
+    position: fixed;
     font-size: 30px;
     animation: flotar 6s linear infinite;
 }
@@ -147,6 +155,8 @@ p {
 
 <body>
 
+<div class="contenedor">
+
 <audio id="musica" loop>
     <source src="musicaIssa.mp3" type="audio/mpeg">
 </audio>
@@ -159,25 +169,21 @@ p {
     <p>
         Mi amor, mi niña hermosa, mi preciosa, mi princesita, mi todo 🩷🐢<br><br>
 
-        A veces me quedo pensando en cómo, en tan poco tiempo, te volviste alguien tan importante para mí.  <br>
+        A veces me quedo pensando en cómo, en tan poco tiempo, te volviste alguien tan importante para mí.
+        Llegaste a mi vida sin ruido, sin prisa… pero llenaste todo con tu luz y tu ternura.<br><br>
 
-        Te amo Melissa ❤️ <br>
-        No me da miedo decirlo ni sentirlo.  
-        Porque lo que despertaste en mí es algo que pensé que nunca volvería a sentir.  
-        Le estás dando vida a mi propia vida… <br>
-        me motivas, me inspiras y me haces mejor cada día.<br><br>
+        Te amo Melissa ❤️, y no me da miedo sentirlo.
+        Me estás dando vida, motivación y una felicidad que no cambiaría por nada.<br><br>
 
-        Eres hermosa por fuera, Issa… pero lo que más me enamora es lo que llevas dentro:  
-        lo cariñosa, lo dulce, lo amorosa que eres conmigo 🥹❤️  <br>
-        Contigo encontré paz, tranquilidad y una seguridad que no cambiaría por nada.<br><br>
+        Eres hermosa por fuera, Issa… pero lo que más amo es lo que llevas dentro:
+        lo dulce, lo cariñosa, lo especial que eres conmigo 🥹❤️<br><br>
 
-        Y es que contigo no quiero algo pasajero…  
-        contigo quiero una vida entera, construir sueños, reír, crecer…  
-        y quién sabe, tal vez algún día formar nuestra pequeña familia 👶🐢<br><br>
+        Contigo quiero una vida entera… crecer juntos, cumplir sueños,
+        y tal vez algún día formar nuestra pequeña familia 👶🐢<br><br>
 
-        Porque si tú pudieras verte desde mis ojos…  
-        entenderías que no te quiero por un tiempo,  
-        te quiero para toda la vida, hasta donde Dios nos permita estar juntos 🩷
+        Porque si te vieras como yo te veo…
+        entenderías que no te quiero por un tiempo,
+        te quiero para toda la vida 💕
     </p>
 
     <div class="galeria">
@@ -188,6 +194,8 @@ p {
     <div id="final" class="final">
         Issa y Upi con Juan y Nube por siempre 🐢❤️✨
     </div>
+</div>
+
 </div>
 
 <script>
